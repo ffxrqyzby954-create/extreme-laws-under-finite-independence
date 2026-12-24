@@ -1,0 +1,613 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,margin=1.09in,headheight=14pt,headsep=18pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Extreme laws under finite independence},pdfauthor={Zhouding Liu}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\ext}{\operatorname{ext}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\dd}{\,d}
+\begin{document}
+\title[Extreme laws under finite independence]{Extreme laws under finite independence\\ and the information in a scaling limit}
+\author{Zhouding Liu}
+\date{Research draft, December 24, 2026}
+\begin{abstract}
+Which laws occur on the first $m$ coordinates of vertices of the polytope of
+$k$-wise independent Bernoulli variables? For rational bias the answer, allowing the
+number of additional coordinates to vary, is exactly the rational feasible laws.
+At any bias the projections are dense. Passing to vertices leaves all weak path
+limits of triangular arrays unchanged. On countably many coordinates every nonempty compact metrizable convex set
+occurs as an exposed face. For compatible Brownian observations this gives
+a total variation isometry visible in the partial-sum limits.
+The whole experiment can be read from arbitrarily short initial pieces of the
+limiting scalar path, although its joint increment moments up to any prescribed
+finite order are Brownian.
+\end{abstract}
+\maketitle
+
+\section{Vertices and their projections}
+Write $\A(n,k,p)$ for probability laws on $\{0,1\}^n$ with product Bernoulli$(p)$
+marginals on every set of at most $k$ coordinates. We take $0<p<1$ and $k\ge2$.
+The same definition on countably many coordinates gives $\A(\infty,k,p)$,
+with the weak topology. At $p=1/2$ we freely use signs.
+Benjamini, Gurel-Gurevich and Peled \cite[Section 5, Question 1]{BGP} ask for
+nontrivial information on the extreme points of these finite polytopes.
+We answer this structural question by computing the projections of the vertices
+as dimension varies. Enumeration in a fixed dimension is a separate problem.
+
+\begin{thm}\label{finite}
+Let $m\ge k$ and let $\pi_m$ retain the first $m$ coordinates. For rational $p$,
+\[
+ \bigcup_{n\ge m}\pi_m\big(\ext\A(n,k,p)\big)
+ =\{P\in\A(m,k,p):P(x)\in\mathbb Q\ \text{for every }x\}.
+\]
+At every $p$ the left side is dense in $\A(m,k,p)$ in total variation.
+At $p=1/2$, if $P$ has $s$ atoms and common denominator $D$, one can take
+\[
+ n\le m+k(s-1)(2\lceil\log_2 D\rceil+2).
+\]
+In the exact constructions a whole nonempty face has the specified projection.
+\end{thm}
+
+For example, an arbitrarily long string of independent fair bits is the initial
+segment of a vertex. At fixed $n$ each vertex has at most
+$\sum_{i=0}^k\binom ni$ atoms, by independence of the constraint columns on its
+support. Thus extending the uniform $m$-bit law does require dimension at least
+of order $2^{m/k}$ for fixed $k$.
+
+\subsection*{The device}
+At bias $1/2$, any finite or countable list of random signs $L_i$ of
+mean zero can be recorded alongside an admissible vector $X$. The list can
+depend arbitrarily on $X$. Given the list and $X$, independently fill each
+fresh word of $k$ signs uniformly with product $L_i$. Any proper subword has
+the product law, even conditionally. A full word uses the entire budget of
+$k$ observations and has the product law unconditionally. Thus all coordinates
+together are $k$-wise independent. Under \emph{every} admissible law on
+these coordinates, each recorded product has expectation zero.
+
+Here is the corresponding construction for arbitrary bias. It also supplies
+the lattice correction used later.
+\begin{lem}\label{grid}
+Let $G$ be a standard Gaussian vector in $\R^b$. For each positive integer
+$r$, the vector of its nonconstant monomial moments through degree $r$
+lies in the interior of the convex hull of the monomial vectors at a finite
+set of points. The assertion persists for sufficiently small perturbations
+of the points and moment vector.
+\end{lem}
+\begin{proof}
+Write $V$ for the monomial vector. For each unit $u$ the polynomial
+$u\cdot(V-\E V(G))$ has mean zero and is nonconstant. It is positive
+somewhere by full support. The corresponding open sets of directions
+cover the unit sphere. A finite subcover gives a strictly positive minimum
+of the maximum of the selected scalar products. Separation proves both claims.
+\end{proof}
+
+\begin{lem}\label{biased}
+For fixed $k,p$, a bundle of $b_{k,p}<\infty$ new bits admits a degree-$k$
+statistic $H$ of mean zero under every admissible law. For any jointly
+distributed centered even integers $L_i$ in $[-2,2]$ coupled to an admissible
+$X$, one can append one bundle per integer with $H_i=L_i$ almost surely
+while preserving $k$-wise independence.
+\end{lem}
+\begin{proof}
+Use $M$ groups, each with $k$ pairs of bits. Under product sampling a group
+is active when all its pairs differ, of probability $a=(2p(1-p))^k$.
+For large fixed $M$ there are exchangeable $k$-wise independent activity
+flags of bias $a$ whose total $T$ is even and at least two. Indeed the
+standardized binomial$(M,a)$ moments through degree $k$ tend to Gaussian
+moments by expanding centered sums. Apply Lemma~\ref{grid} on the standardized
+lattice of even totals between two and $M$, whose mesh tends to zero near
+each fixed point. Choose a subset of size $T$ uniformly. Matching factorial
+moments gives the flag assertion.
+
+For each bundle draw fresh flags independently of $X$ and the integers.
+Within each inactive group sample the product law conditioned on inactivity.
+For the $T$ active groups assign signs uniformly subject to their sum being
+$L_i$. Fill the pair differences in each active group uniformly with the
+assigned product, independently given the assignments. Use
+\[
+ H=\sum_{g=1}^M\prod_{j=1}^k (Y_{gj}-Y'_{gj}).
+\]
+It equals the prescribed integer, and its product-law expectation is zero.
+Any observation missing at least one pair in every active group has the
+same conditional distribution given the flags, $X$ and the integers as
+under independent sampling within groups given their flags. Indeed the
+observed orientations then see only proper subwords. The flags on all
+touched groups have their product law. If all $k$ pairs in an active group
+are touched, there is one observation per pair and none elsewhere.
+The mean assigned sign given the flags is $(\E L_i)/T=0$, so the orientations
+are uniform after averaging. Inactive groups always have the required
+conditional law. This proves the assertion, with $b_{k,p}=2kM$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{finite}]
+Take a support event $E$ of probability $a/D$, put
+$A=D\ind_E-a$ and $J=\lceil\log_2 D\rceil$. Given $X$, set $C_0=A$
+and successively round $C_j/2$ up or down without conditional bias to obtain
+$C_{j+1}$. Then $\E C_j=0$, $|C_J|\le1$ and
+$B_j=C_j-2C_{j+1}\in\{-1,0,1\}$. Hence
+\begin{equation}\label{tel}
+ 2(D\ind_E-a)=\sum_{j=0}^{J-1}2^j(2B_j)+2^J(2C_J).
+\end{equation}
+Record each centered even integer on the right by Lemma~\ref{biased}.
+For fair signs each is a sum of two signs chosen uniformly given
+their sum. Each sign is centered, so two words suffice. This gives
+$2k(J+1)$ extra signs per event.
+
+Require the base to lie in the support of $P$ and impose \eqref{tel} with
+the recorded statistics for all but one singleton in that support. These
+support restrictions define a nonempty face. Under any law in the face
+taking expectations fixes all these probabilities, hence the projection.
+A vertex of this face is a vertex of the ambient polytope. Conversely for
+rational $p$ the defining system is rational, so every vertex is rational.
+
+For arbitrary $p$ and an arbitrary event $E$, set $f=\ind_E-P(E)$.
+Conditionally on $X$, round $Rf$ without bias to an integer $S$ and take
+$R$ entries in $\{-1,0,1\}$ of sum $S$ in random order, for integer $R\ge1$.
+Record twice each entry. The support inequality
+$|\sum_i H_i/(2R)-f|\le1/R$ forces the probability of $E$ to within $1/R$
+under every law on the face. Apply this to all atoms and let $R$ increase.
+\end{proof}
+
+\subsection*{Four signs}
+For a concrete vertex of $\A(4,2,1/2)$, give mass $1/6$ to the all-plus
+word and mass $1/12$ to each of the ten words with two or three minuses.
+Every position is negative with probability $1/2$ and every pair is negative
+with probability $1/4$. To see uniqueness on this support, denote by $u_i$
+the mass of the triple of minuses missing $i$, and by $t_{ij}$ the mass
+of the pair $i,j$. Set $U=\sum_i u_i$. The pair and singleton equations give
+\[
+ t_{ij}=1/4-(U-u_i-u_j),\qquad
+ 1/2=\sum_{j\ne i}t_{ij}+U-u_i=3/4-(U-u_i).
+\]
+Thus $U-u_i=1/4$ for all $i$, giving the displayed masses uniquely.
+The first three signs have product of mean $1/3$. Their law is therefore
+a $2:1$ mixture of the uniform positive and negative parity laws, the two
+endpoints of $\A(3,2,1/2)$: the product is the only undetermined nonconstant
+Walsh moment. This illustrates why vertexhood cannot be detected from a
+fixed initial segment.
+
+\begin{cor}\label{rational}
+Every nonempty rational polytope is an affine image of a face of some
+$\A(n,k,1/2)$.
+\end{cor}
+\begin{proof}
+Rescale its coordinates into $[-1,1]$ by a rational affine change of variables.
+Convert inequalities to equations with slack coordinates also rescaled into
+$[-1,1]$. Represent each coordinate by the expectation of a sign, recorded
+as the product of a separate word of length $k+1$. Any joint sign law is
+possible by uniform conditional filling. Clear denominators in each equation,
+obtaining a bounded integer function $A$ of the products with required
+mean zero. Apply the rounding identity to each such $A$, with $2^J\ge\|A\|_\infty$.
+The resulting face projects onto the prescribed polytope since for every
+feasible vector one can start with independent signs of the required means.
+\end{proof}
+
+\section{Path limits of vertices}
+Let $W_n$ be the polygonal walk on $[0,1]$ with steps
+$(X_i-p)/\sqrt{np(1-p)}$, started at zero. All path laws have the uniform
+topology. A triangular array here specifies a new admissible law in each row.
+
+\begin{thm}\label{rows}
+For any sequence of admissible row laws with $W_n\Rightarrow\mu$, there
+exist vertices of the \emph{same} row dimensions with the same limit.
+The assertion holds along any prescribed subsequence as well.
+\end{thm}
+\begin{proof}
+Reserve the last $r_n=\lfloor n^{1/3}\rfloor$ positions. Freeze the walk
+after $n-r_n$ steps. Its uniform distance from the original is at most
+$r_n/\sqrt{np(1-p)}$ for every filling. Take a countable convergence-determining
+family of continuity sets of $\mu$ (finite unions of balls from a countable
+base with null boundaries). Apply the last paragraph of the proof of
+Theorem~\ref{finite} to the events that the frozen path is in the first
+$h$ sets, with $R=h$. Choose $h\to\infty$ slowly enough that $b_{k,p}h^2\le r_n$.
+Append any unused bits independently before passing to a vertex of the
+support face. Frozen paths now converge by the same test probabilities,
+and unfreezing costs a vanishing distance.
+\end{proof}
+
+For $k\ge4$ this observation leads to a description with no reference to
+vertices. Given a finite list of intervals in $[0,1]$, write $V_X$ for the
+vector of increments of $X$ and $B$ for standard Brownian motion.
+\begin{thm}\label{class}
+For $k\ge4$ the weak path limits of vertices are exactly the continuous
+laws starting at zero for which, for every such list,
+\begin{equation}\label{M}
+ \E P(V_X)\le \E P(V_B)\quad
+ (P\ge0\text{ on the whole Euclidean space},\ \deg P\le k).
+\end{equation}
+There is no stationarity requirement on a row.
+\end{thm}
+\begin{proof}
+We give the finite-block version of the moment argument of
+\cite[Sections 2--3]{SL}. For necessity, moments through degree $k$ agree
+with the independent row by expansion. The independent moments converge
+to Brownian moments by the same expansion, since only pairings survive.
+Use lower semicontinuity for nonnegative polynomials.
+
+For sufficiency fix $b$ equal time cells and let $Z$ be their increments
+multiplied by $\sqrt b$. Put $d=2\lfloor k/2\rfloor$.
+All moments through degree $d-1$ agree with those of $G\sim N(0,I_b)$:
+test $\epsilon |x|^d\pm Q(x)+C$ with $\deg Q<d$ and send $\epsilon$ to zero.
+The $d$-th tensor deficit is a finite sum
+$\sum_i c_i v_i^{\otimes d}$ for unit $v_i$ and $c_i\ge0$.
+Indeed the cone of these sums is closed because contraction with the
+form $|x|^d$ gives the sum of coefficients, and its dual consists of the
+nonnegative forms. Apply separation and \eqref{M}.
+
+Here are details of the possible odd degree. Truncate $Z$ to a bounded
+vector by sending its tail to zero. Mix in atoms at $\pm Rv_i$ with
+total masses $c_i/R^d$ per pair, divided equally, reducing the old mass
+proportionally. As the truncation and $R$ increase the moments through
+$d$ converge to those of $G$. If $k=d+1$, for each fixed such approximation
+write its order-$k$ deficit as $\sum_j a_j u_j^{\otimes k}$, $a_j\ge0$,
+using polarization and oddness. Add masses $a_j/S^k$ at $S u_j$, again
+rescaling the old measure. Sending $S$ to infinity corrects that moment
+up to a vanishing error, with vanishing effect below it. A diagonal choice
+gives bounded approximations tending weakly to $Z$ with all moments
+through $k$ tending to Gaussian moments. No order-$k$ moment of the target
+is required when $k$ is odd.
+
+Split the $n$ positions at $\lfloor ni/b\rfloor$, $0\le i\le b$.
+For cell lengths $m_i$ the standardized counts have grid
+$(\ell-m_i p)/\sqrt{m_i p(1-p)}$, $0\le\ell\le m_i$.
+Round the bounded approximations to these grids sufficiently slowly
+that the same weak and moment limits hold. Let $u_n$ be their monomial
+moment vector, $w_n$ that of independent standardized binomials.
+Both converge to the vector in Lemma~\ref{grid} with $r=k$. Choose
+$\eta_n\downarrow0$ with $\|w_n-u_n\|/\eta_n\to0$.
+By that lemma, rounding its finite set to the same grid, the vector
+$u_n+(w_n-u_n)/\eta_n$ is attainable. Mixing this correction with weight
+$\eta_n$ gives exact binomial joint moments. Given counts, permute
+independently and uniformly within cells. A specified pattern with $s$
+ones and $t$ zeros in a cell of count $L$ has probability
+$(L)_s(m_i-L)_t/(m_i)_{s+t}$, using falling factorials. Products have
+degree at most $k$ for at most $k$ observations. This proves admissibility.
+
+For dyadic $b$ increasing sufficiently slowly the laws now converge on
+every fixed dyadic grid. Indeed the discrepancy between a grid time
+and its rounded index costs at most one normalized step. Uniform tightness
+follows from $\E|W_n(t)-W_n(s)|^4\le C_p|t-s|^2$ by comparison with
+independent steps: the squared interpolation weights sum to at most
+$n|t-s|$. Theorem~\ref{rows} completes the proof.
+\end{proof}
+
+\section{Prescribing a face by countably many observations}
+We next turn to infinite sequences. A face is exposed if it is the
+maximizing set of a continuous affine functional. Write $\Omega=\{-1,1\}^{\N}$.
+\begin{lem}\label{force}
+Let $K\subset\A(\infty,k,1/2)$ be nonempty and specified within this set
+by countably many equations $\E f_i=0$ with $f_i$ continuous.
+There is an exposed face of $\A(\infty,k,1/2)$ projecting bijectively
+onto $K$ on the complement of any prescribed infinite coinfinite set.
+The inverse is affine, weakly continuous and preserves total variation.
+\end{lem}
+\begin{proof}
+Normalize each test to $|f_i|\le1$. For one test $f$ and each $M\ge1$,
+given the old coordinates $x$, select $M$ parity signs uniformly with a
+number of pluses given by unbiased rounding of $M(1+f(x))/2$. Fill each
+word of length $k$ uniformly given its parity as in Section 1.
+Use independent randomizations given the old coordinates for each
+$(f,M)$. This is a continuous kernel on the compact product space:
+probabilities of each finite pattern depend continuously on the old
+coordinates, including at integer rounding points. If the required
+equations hold, the extension is admissible. Impose only the closed
+support restrictions
+\[
+ \left|M^{-1}\sum_{i=1}^M L_i-f(x)\right|\le 2/M,
+\]
+where $L_i$ are the observed products in this family. Under every admissible
+law on this support, each $L_i$ has mean zero. Sending $M$ to infinity
+forces the desired equations.
+
+To ensure uniqueness one must also force the chosen conditional kernels.
+At the next stage, for every cylinder indicator $g$ on all coordinates
+so far, require zero expectation of
+$g(x,y)-\int g(x,z)Q(x,dz)$, where $Q$ is the preceding kernel and $y$
+is its output. These are continuous tests. Apply the same construction
+to them on fresh coordinates. Repeat countably often, partitioning the
+reserved set accordingly. The iterated kernels produce a law meeting all
+support conditions for each initial law in $K$. Conversely those conditions
+force every finite-stage marginal by induction, hence the entire law.
+The common closed support set $F$ exposes the face via minus the expected
+distance to $F$. Projection is a continuous affine bijection from a compact
+set. Both the inverse kernel and projection contract total variation.
+\end{proof}
+
+In particular every admissible infinite law, by fixing its cylinder
+probabilities, is a projection of an exposed point. The reserved positions
+can be the powers of two. Deleting or inserting this many signs changes
+a normalized path by at most $O(\log(n+1)/\sqrt n)$, uniformly, since
+each original prefix loses at most that many terms and gains at most
+that many reserved signs. Thus the universal stationary walk of
+\cite[Theorem 1.1]{SL} has an exposed extension with exactly the same
+positive-time subsequential path limits. This last application uses the
+stationary realization result of that paper. The extension itself need
+not be stationary.
+
+\section{A scalar path carrying an experiment at time zero}
+We construct a decoder independent of the law being encoded. Here
+$\Theta=\{-1,1\}^{\N}$ is the parameter space, and the germ of a continuous
+path is $\bigcap_{t>0}\sigma(X_s:0\le s\le t)$.
+\begin{lem}\label{germ}
+For every integer $r\ge4$ there is a weakly continuous family
+$(\mu_\theta)_{\theta\in\Theta}$ of continuous scalar path laws on $[0,1]$
+starting at zero, with stationary increments and Brownian joint increment
+moments through degree $r$. A single Borel germ-measurable map $D$ satisfies
+$D(X)=\theta$ almost surely under $\mu_\theta$, for every $\theta$.
+\end{lem}
+\begin{proof}
+Take an even $d>r$. Choose two laws $\nu_\pm$ agreeing with the standard normal
+$\gamma$ through degree $d-1$ and with $d$-th moments differing from the
+Gaussian value by $\pm\delta$ for some $\delta>0$. For example, subtract
+from $x^d$ its projection on lower powers in $L^2(\gamma|_{[-1,1]})$,
+extend the residual $h$ by zero and use densities $1\pm\epsilon h$
+relative to $\gamma$. The coefficient variables below are uniformly
+sub-Gaussian by centering and these bounded densities.
+
+Shift the unit grid on $\R$ by $U$ uniform on $[0,1]$. Use the orthonormal
+basis of unit interval indicators and their dyadic Haar functions in
+$L^2(\R)$. Conditional on $U$, take independent coefficients $\zeta_e$,
+standard normal except at levels $j_l=l^2$, $l\ge1$, where all Haar
+functions of support length $L_l=2^{-j_l}$ have coefficient law
+$\nu_{\theta_{i(l)}}$. Choose a deterministic sequence $i(l)$ visiting
+each integer infinitely often. Define
+\[
+ X_t=\sum_e\langle \ind_{(0,t]},e\rangle\zeta_e,\qquad 0\le t\le1.
+\]
+The series converges in every finite $L^q$ by the sub-Gaussian bound and
+Parseval. Increments have $L^q$ norm at most $C_q|t-s|^{1/2}$, giving
+continuous versions and uniform tightness. Finite truncations and the same
+tail estimate give weak continuity in $\theta$ (the squared coefficient
+tail for each interval tends to zero and is bounded by its length).
+Translation changes the phase modulo one and relabels identically
+distributed coefficients within levels. Hence increments are stationary.
+Expansion on finite subsets followed by convergence gives the claimed moments.
+
+We verify recovery without knowing the grid shift. Put $h_l=L_l/4$,
+$m_l=\lfloor\sqrt{L_l}/h_l\rfloor$, and form $Z_{la}$ by dividing each
+increment on the first $m_l$ consecutive intervals of length $h_l$
+by $\sqrt{h_l}$, starting at zero. Use the statistic
+\[
+ T_l=m_l^{-1}\sum_{a=1}^{m_l}Z_{la}^{d}-\int x^d\,d\gamma(x).
+\]
+With $c_{la,e}$ the coefficients of these normalized increments, expansion
+using agreement through $d-1$ gives
+\[
+ \E[T_l\mid U]=\delta\sum_{v\ge1}\theta_{i(v)}
+ \frac1{m_l}\sum_a\sum_{e\text{ at }j_v} c_{la,e}^{d}.
+\]
+All inner weights are nonnegative. At the chosen level a positive fraction
+of the test intervals lie entirely in one Haar half, uniformly in the
+phase: each full half of length $2h_l$ contains at least one such interval.
+There $|c_{la,e}|=1/2$. Thus the weight at $v=l$ is bounded below for
+large $l$. For $v<l$ the weight is at most $2(h_l/L_v)^{d/2}$ by bounded
+height and at most two intersections. For $v>l$ it is at most
+$2(L_v/h_l)^{d/2}$, since only supports meeting an endpoint contribute.
+The sum off the chosen level tends to zero by the growing gaps in $j_l$.
+
+For concentration remove the terms with support longer than
+$R_l=2^{-\lfloor3j_l/4\rfloor}$, including the unit indicators for large $l$.
+Their squared coefficients per observation sum to at most $C h_l/R_l$
+by the geometric series. The $L^2$ error in the averaged powers, given $U$,
+is at most $C_d\sqrt{h_l/R_l}$ by H\"older's inequality and uniform
+sub-Gaussian bounds. The retained observations at separation greater than
+$2R_l$ are independent given $U$, with bounded $2d$-th moments. Hence
+\[
+ \operatorname{Var}(T_l\mid U)\le
+ C_d\left(\frac{h_l}{R_l}+\frac{1+R_l/h_l}{m_l}\right).
+\]
+This is summable. Chebyshev and Borel--Cantelli give
+$\sgn T_l=\theta_{i(l)}$ eventually almost surely. Read each coordinate by
+the limsup of the signs along its infinite list, assigning a fixed sign at
+zero. All observation windows shrink to zero, so the resulting map is
+germ-measurable.
+\end{proof}
+
+\section{A face with a common sequence of scales}
+Let $\C$ denote the laws of a real standard Brownian motion $W$ and bits
+$D_q$ revealed at rational $0<q<1$, with $W$ Brownian in the joint past.
+The set is compact and convex. The notation $D_q$ here refers to the
+observations, distinct from the path decoder $D$ in Lemma~\ref{germ}.
+Use the topology of weak convergence on continuous paths and the product
+of the bit spaces.
+
+\begin{thm}\label{main}
+For each $k\ge2$ there are an exposed face $F$ of $\A(\infty,k,1/2)$,
+an affine homeomorphism $P\mapsto Q_P$ of $\C$ onto $F$ and one deterministic
+sequence $n_j\to\infty$ such that
+\[
+  \Law_{Q_P}(W_{n_j})\ \Longrightarrow\ \Lambda_P
+    \qquad(P\in\C).
+\]
+Here $W_n$ denotes the normalized sign walk. The map $P\mapsto\Lambda_P$
+is an affine homeomorphism onto its image. Both maps preserve total
+variation. Each $\Lambda_P$ has stationary increments and Brownian joint
+increment moments through degree $\max(k,4)$. A common Borel decoder from
+its initial germ has law $P$. Extreme points of $\C$ give exposed-face
+extreme points and hence extreme laws in the entire infinite convex set.
+Every $\Lambda_P$ also occurs as a limit of finite vertices.
+\end{thm}
+
+\begin{proof}
+First encode $(W,(D_q))$ as a sign string $\theta$. Interlace the observation
+bits with the binary digits of $\Phi(W_t)$ at all rational $0<t\le1$,
+where $\Phi$ is the standard normal distribution function. The Brownian
+marginal fixes the law of the entire subarray of digits. Ties have probability
+zero. Recover the rational values and then the continuous path on the
+full-measure set where this works, with a fixed fallback elsewhere.
+This coding preserves total variation in both directions. It is weakly
+continuous on laws with this fixed marginal by almost sure continuity
+of each finite digit observation.
+
+The admissible laws of $\theta$ are characterized by countably many
+continuous expectation equations. First fix the digit marginal by cylinders.
+For rational $0<s<t\le1$ impose
+\[
+ \E\big[a\{b(W_t)-(P_{t-s}b)(W_s)\}\big]=0,
+\]
+where $P_u$ is the Brownian heat semigroup, $a$ ranges over past cylinder
+indicators up to $s$, and $b$ over a countable dense subset of $C_0(\R)$
+(continuous functions vanishing at infinity). The compositions with
+$\Phi^{-1}$ extend continuously by zero at both endpoints since convolution
+preserves $C_0(\R)$. Binary evaluation is continuous. These equations give
+the transition law given the past by a monotone class argument. Approximate
+times from above and use continuity to get the Brownian condition for all
+times. The same tests on the original path space, with continuous past tests,
+show closedness there, and tightness follows from the fixed marginal and
+compact bit space. This proves the stated compactness and the coding
+homeomorphism onto its image.
+
+Set $r=\max(k,4)$. We construct a continuous conditional law for an infinite
+sign string $Y$ given $\theta$. At stage $j$, complete each possible first
+$j$ bits by pluses to obtain $\theta^{(j)}$. By Lemma~\ref{germ} and
+Theorem~\ref{class} with order $r$, for all sufficiently large common lengths
+$N_j$ we can choose a row for every one of these finitely many completions
+whose path law is within $1/j$ in Prokhorov distance of $\mu_{\theta^{(j)}}$.
+Choose $N_j$ so large that $s_{j-1}=\sum_{i<j}N_i\le \sqrt{N_j}/j$.
+Concatenate independently sampled rows given $\theta$. This kernel is
+continuous on cylinder probabilities and gives conditional $k$-wise
+independence. At $n_j=s_{j-1}+N_j$ the discrepancy from the last row
+walk is uniformly at most $3s_{j-1}/\sqrt{N_j}$, by the prefix displacement,
+time shift and normalization. Consequently the conditional limit is
+$\mu_\theta$. Its mixture over the coded law of $P$ defines $\Lambda_P$.
+
+Encode each $\theta_i$ as a product of a fresh $(k+1)$-word of signs,
+uniform given that product, with independent fillings conditionally on
+$\theta,Y$. Together with $Y$ this defines a base admissible law. The
+set of these base laws is specified by countably many continuous expectation
+equations. Substitute the observed products for the bits in the compatibility
+tests, and for each cylinder indicator subtract its conditional probability
+under the prescribed kernel given those products. The latter equations
+determine the entire base law once the distribution of the products is fixed.
+
+Put the product words on one infinite subset of the powers of two and
+use the other powers for Lemma~\ref{force}, leaving $Y$ in order elsewhere.
+This yields the exposed face and changes the normalized paths by $o(1)$
+uniformly. Mixing the conditional limits proves the assertion for every
+$P$. Both the base and limit encodings admit inverse decoders in law,
+the latter by Lemma~\ref{germ}, and both forward maps are kernels.
+This proves the total variation assertions. Weak continuity follows from
+continuity of the kernels on coded laws, and compactness gives the inverse
+continuity. Finally Theorem~\ref{rows} applies to the indicated prefixes.
+\end{proof}
+
+\begin{cor}\label{allconvex}
+Every nonempty compact metrizable convex set $K$ in a Hausdorff locally
+convex space is affinely homeomorphic to an exposed face of
+$\A(\infty,k,1/2)$. Along one subsequence the limit map on this face is
+an affine homeomorphism onto its image, with the increment moments of
+Theorem~\ref{main}.
+\end{cor}
+\begin{proof}
+The construction from the choice of $r$ in Theorem~\ref{main} works for
+any class of laws on $\Theta$ specified by countably many continuous
+expectation equations. We give the needed representation. Embed $K$
+affinely in $[0,1]^{\N}$ using a countable separating family of continuous
+affine functions (cover the complement of the diagonal in $K^2$ by
+separation sets and use second countability). Its image is cut out in
+the cube by countably many affine inequalities $a_i(x)\ge0$ on finitely
+many coordinates. Indeed, every point outside has some finite projection
+outside the projected compact convex set, and strict separation there
+persists under small rational perturbations. Normalize $|a_i|\le1$ on
+the cube. Adding coordinates $y_i=a_i(x)$ replaces all inequalities by
+equations in a larger cube, with unique extension.
+
+Interlace the coordinates into a sequence $z$. Represent each $z_j$ by
+masses $2^{-j}z_j$ and $2^{-j}(1-z_j)$ on two fixed strings. Use distinct
+strings for all pairs, isolated in their union, with just one additional
+limit point (for example use strings with exactly one plus sign). Require
+support on the closure by a zero expected distance, and fix each pair's
+mass by a clopen cylinder test isolating that pair or by a sum of two
+such tests. The masses exhaust one. Hence each $z_j$ is read by a continuous
+linear test and the cube equations are continuous expectation equations.
+The correspondence is affine, injective and continuous by the summable tail.
+This proves the claim. In the compatible case the explicit digit coding
+above has the further advantage of preserving the original total variation
+metric and giving a decoder of the original sample.
+\end{proof}
+
+\subsection*{Consequences for initial information}
+The following example can be checked without any representation theorem.
+Let two graph laws set every bit equal to zero except that the second
+law sets $D_{1/2}=1$. They are extreme, as the Brownian marginal is fixed.
+The face in $\C$ on which all other bits vanish is parametrized by
+\[
+ h=\Pr(D_{1/2}=1\mid W),\qquad
+ 0\le h\le1,\quad h\in L^\infty(\sigma(W_s:s\le1/2)).
+\]
+Indeed future increments are independent of the past including the bit,
+and conversely such a kernel is compatible. The midpoint of the two laws
+is $h=1/2$. Any $h$ is paired with $1-h$ to give this midpoint. Therefore
+the indicated face is the smallest face containing the pair. The weak-star
+topology on this order interval gives the weak topology of the laws by
+compactness and testing against bounded continuous functions. The past
+space is standard and atomless. After rescaling, this face is the weak-star
+unit ball of $L^\infty[0,1]$.
+
+In contrast take the two laws with every bit identically zero or every bit
+identically one. The closed support condition that all bits agree defines
+their segment: the common bit is independent of increments after every
+positive time and hence of $W$ by continuity at zero. In both examples
+Theorem~\ref{main} transports the smallest face to the smallest face in
+the \emph{ambient} infinite convex set, by transitivity of faces. Thus pairs
+of extreme walks can generate either a segment or an infinite-dimensional
+closed face. Their limiting paths have the same prescribed finite-order
+Brownian moment data.
+
+\begin{cor}[Using the two source theorems]\label{transfer}
+Assume the classification in \cite[Theorem 1.1]{II}. Every nonempty
+weakly compact joint solution-law set covered there occurs as a closed
+face of $\A(\infty,k,1/2)$ with a common sequence of scales as in
+Theorem~\ref{main}. Strong laws in the representation are identified by
+the graph condition on the decoded compatible experiment. Assuming also
+\cite[Theorem 1.1]{SL}, all the corresponding limiting path laws occur
+along subsequences of a single exposed infinite sign law, allowing the
+subsequence to depend on the target.
+\end{cor}
+\begin{proof}
+The first source identifies the solution-law set with a closed face of
+$\C$ and its strong laws with the graph laws there. Apply Theorem~\ref{main}
+and transitivity. For the last assertion use the construction of
+Lemma~\ref{germ} on the whole real line, with oriented intervals for
+negative times. Its mixtures satisfy the stationary-increment moment
+criterion on every compact interval. The universal stationary sign
+sequence of the second source realizes these laws. Apply the exposed
+extension after Lemma~\ref{force} and restrict to positive time.
+\end{proof}
+
+The decoder reads the \emph{whole} experiment at the germ of a new
+path. It does not identify the two filtrations chronologically. The
+topology and extremality conclusions concern the specified convex sets.
+We make no claim of extremality in the entire class of limiting paths,
+or of stationarity of the extended discrete law. Theorems~\ref{finite},
+\ref{rows}, \ref{class} and \ref{main} have proofs above independent of
+the two source theorems.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BGP}
+I. Benjamini, O. Gurel-Gurevich and R. Peled,
+\emph{On $k$-wise independent distributions and Boolean functions},
+\href{https://arxiv.org/abs/1201.3261}{arXiv:1201.3261}, Section 5, Question 1.
+\bibitem{SL}
+Z. Liu, \emph{Scaling limits of stationary walks with $k$-wise independent steps},
+preprint, 2026. \href{https://doi.org/10.5281/zenodo.25565942}{doi:10.5281/zenodo.25565942}.
+\bibitem{II}
+Z. Liu, \emph{Initial information and the laws of solutions to stochastic
+differential equations}, preprint, 2026.
+\href{https://doi.org/10.5281/zenodo.25551607}{doi:10.5281/zenodo.25551607}.
+\end{thebibliography}
+\end{document}
